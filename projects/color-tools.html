@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Color Tools</title>
+	<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet" />
+	<style>
+		:root{--accent:#7C3AED}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;background:#0b0b10;color:#eee;display:grid;place-items:center;min-height:100vh}
+		.card{background:rgba(255,255,255,.04);border:1px solid rgba(124,58,237,.2);border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.35);padding:18px;width:min(680px,94vw)}
+		.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+		.sw{height:72px;border-radius:12px;border:1px solid rgba(124,58,237,.25);display:grid;place-items:center;font-weight:700}
+		.controls{display:flex;gap:8px;margin:10px 0}
+		.btn{padding:10px 12px;border-radius:10px;border:1px solid rgba(124,58,237,.25);background:rgba(124,58,237,.08);color:#fff}
+		.link{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border-radius:10px;border:1px solid rgba(124,58,237,.25);background:rgba(124,58,237,.08);color:#fff;text-decoration:none;margin-top:10px}
+	</style>
+</head>
+<body>
+	<div class="card">
+		<h2>Random Palette</h2>
+		<div class="controls">
+			<button id="gen" class="btn">Generate</button>
+			<button id="copy" class="btn">Copy HEX</button>
+		</div>
+		<div id="grid" class="grid"></div>
+		<a class="link" href="../index.html"><i class="ri-arrow-left-line"></i> Back</a>
+	</div>
+	<script>
+		(function(){
+			const grid=document.getElementById('grid');
+			const gen=()=>{
+				grid.innerHTML='';
+				for(let i=0;i<5;i++){
+					const hex='#'+Math.floor(Math.random()*0xffffff).toString(16).padStart(6,'0').toUpperCase();
+					const el=document.createElement('div'); el.className='sw'; el.style.background=hex; el.textContent=hex; grid.appendChild(el);
+				}
+			};
+			document.getElementById('gen').onclick=gen;
+			document.getElementById('copy').onclick=()=>{
+				const hexes=[...grid.children].map(el=>el.textContent).join(', ');
+				navigator.clipboard?.writeText(hexes);
+				alert('Copied: '+hexes);
+			};
+			gen();
+		})();
+	</script>
+</body>
+</html>
+

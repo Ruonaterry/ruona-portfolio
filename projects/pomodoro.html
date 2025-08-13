@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Pomodoro Timer</title>
+	<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet" />
+	<style>
+		:root{--accent:#7C3AED}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;background:#0b0b10;color:#eee;display:grid;place-items:center;min-height:100vh}
+		.card{background:rgba(255,255,255,.04);border:1px solid rgba(124,58,237,.2);border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.35);padding:18px;width:min(420px,94vw);text-align:center}
+		.time{font-size:60px;font-weight:800;letter-spacing:2px;margin:12px 0}
+		.row{display:flex;gap:8px;justify-content:center}
+		.btn{padding:12px 14px;border-radius:12px;border:1px solid rgba(124,58,237,.25);background:rgba(124,58,237,.08);color:#fff;font-weight:600}
+		.link{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border-radius:10px;border:1px solid rgba(124,58,237,.25);background:rgba(124,58,237,.08);color:#fff;text-decoration:none;margin-top:10px}
+	</style>
+</head>
+<body>
+	<div class="card">
+		<h1>Pomodoro</h1>
+		<div class="time" id="time">25:00</div>
+		<div class="row">
+			<button class="btn" id="start">Start</button>
+			<button class="btn" id="pause">Pause</button>
+			<button class="btn" id="reset">Reset</button>
+		</div>
+		<a class="link" href="../index.html"><i class="ri-arrow-left-line"></i> Back</a>
+	</div>
+	<script>
+		(function(){
+			let total=25*60, left=total, running=false, id=null;
+			const el=document.getElementById('time');
+			const fmt=s=>{const m=Math.floor(s/60).toString().padStart(2,'0');const ss=(s%60).toString().padStart(2,'0');return m+':'+ss};
+			const tick=()=>{ if(!running) return; left=Math.max(0,left-1); el.textContent=fmt(left); if(left===0) { running=false; alert('Time! Take a break.'); } };
+			document.getElementById('start').onclick=()=>{ if(!id){ id=setInterval(tick,1000);} running=true; };
+			document.getElementById('pause').onclick=()=>{ running=false; };
+			document.getElementById('reset').onclick=()=>{ running=false; left=total; el.textContent=fmt(left); };
+		})();
+	</script>
+</body>
+</html>
+

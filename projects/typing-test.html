@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Typing Test</title>
+	<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet" />
+	<style>
+		:root{--accent:#7C3AED}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;background:#0b0b10;color:#eee;display:grid;place-items:center;min-height:100vh}
+		.card{background:rgba(255,255,255,.04);border:1px solid rgba(124,58,237,.2);border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.35);padding:18px;width:min(700px,94vw)}
+		.text{padding:12px;border-radius:12px;border:1px solid rgba(124,58,237,.25);background:#11131a;min-height:120px;line-height:1.8}
+		.text span{opacity:.7}
+		.text span.ok{color:#34d399;opacity:1}
+		.text span.bad{color:#ef4444;opacity:1}
+		.row{display:flex;gap:8px;margin-top:10px}
+		input{flex:1;background:#11131a;border:1px solid rgba(124,58,237,.25);color:#fff;padding:12px;border-radius:12px}
+		.btn{padding:12px 14px;border-radius:12px;border:1px solid rgba(124,58,237,.25);background:rgba(124,58,237,.08);color:#fff;font-weight:600}
+		.link{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border-radius:10px;border:1px solid rgba(124,58,237,.25);background:rgba(124,58,237,.08);color:#fff;text-decoration:none;margin-top:10px}
+	</style>
+</head>
+<body>
+	<div class="card">
+		<h2>Typing Test</h2>
+		<div id="text" class="text"></div>
+		<div class="row">
+			<input id="input" placeholder="Start typing here..." />
+			<button id="reset" class="btn">Reset</button>
+		</div>
+		<p id="stats"></p>
+		<a class="link" href="../index.html"><i class="ri-arrow-left-line"></i> Back</a>
+	</div>
+	<script>
+		(function(){
+			const sample="Learning to build is fun. Keep practicing and you will improve every day.";
+			const textEl=document.getElementById('text');
+			const input=document.getElementById('input');
+			const reset=document.getElementById('reset');
+			const stats=document.getElementById('stats');
+			let started=0, idx=0, timer=null;
+			const render=()=>{
+				textEl.innerHTML='';
+				[...sample].forEach((ch,i)=>{
+					const s=document.createElement('span');
+					if(i<idx) s.className='ok';
+					s.textContent=ch; textEl.appendChild(s);
+				});
+			};
+			const update=()=>{
+				const elapsed=(Date.now()-started)/1000;
+				const wpm=Math.round((idx/5)/(elapsed/60));
+				stats.textContent=started?`WPM: ${isFinite(wpm)?wpm:0}`:'';
+			};
+			input.addEventListener('input',()=>{
+				if(!started){ started=Date.now(); timer=setInterval(update,500); }
+				const val=input.value; const target=sample[idx];
+				if(val.slice(-1)===target){ idx++; input.value=''; render(); if(idx===sample.length){ clearInterval(timer); update(); alert('Done!'); } }
+			});
+			reset.onclick=()=>{ started=0; idx=0; input.value=''; stats.textContent=''; clearInterval(timer); render(); };
+			render();
+		})();
+	</script>
+</body>
+</html>
+

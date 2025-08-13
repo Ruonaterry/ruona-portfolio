@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Calculator</title>
+	<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet" />
+	<style>
+		:root{--accent:#7C3AED}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;background:#0b0b10;color:#eee;display:grid;place-items:center;min-height:100vh}
+		.card{background:rgba(255,255,255,.04);border:1px solid rgba(124,58,237,.2);border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.35);padding:16px;width:min(360px,94vw)}
+		.screen{height:68px;border-radius:12px;background:#11131a;border:1px solid rgba(124,58,237,.25);display:flex;align-items:center;justify-content:flex-end;padding:0 12px;font-size:28px;letter-spacing:.5px;overflow:hidden}
+		.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+		.btn{padding:14px;border-radius:12px;border:1px solid rgba(124,58,237,.25);background:rgba(124,58,237,.08);color:#fff;font-weight:600}
+		.btn.op{background:rgba(124,58,237,.18)}
+		.btn.eq{background:rgb(124,58,237)}
+		.actions{display:flex;gap:8px;margin-top:10px}
+		.link{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border-radius:10px;border:1px solid rgba(124,58,237,.25);background:rgba(124,58,237,.08);color:#fff;text-decoration:none}
+	</style>
+</head>
+<body>
+	<div class="card">
+		<div class="screen" id="screen">0</div>
+		<div class="grid" id="keys"></div>
+		<div class="actions">
+			<a class="link" href="../index.html"><i class="ri-arrow-left-line"></i> Back</a>
+		</div>
+	</div>
+	<script>
+		(function(){
+			const screen=document.getElementById('screen');
+			const keys=document.getElementById('keys');
+			const layout=[
+				'C','DEL','%','/',
+				'7','8','9','*',
+				'4','5','6','-',
+				'1','2','3','+',
+				'0','.','=','='
+			];
+			layout.forEach(txt=>{
+				const b=document.createElement('button');
+				b.className='btn'+('+-*/%'.includes(txt)?' op':'')+(txt==='='?' eq':'');
+				b.textContent=txt;keys.appendChild(b);
+			});
+			let expr='0';
+			const set=v=>{expr=String(v);screen.textContent=expr};
+			const append=v=>{if(expr==='0'&& /[0-9]/.test(v)) expr=v; else expr+=v; screen.textContent=expr};
+			keys.addEventListener('click',e=>{
+				const t=e.target; if(!t.classList.contains('btn')) return; const v=t.textContent;
+				if(v==='C') return set('0');
+				if(v==='DEL') { set(expr.length>1?expr.slice(0,-1):'0'); return; }
+				if(v==='=') { try { set(parseFloat(Function('return '+expr.replace(/%/g,'/100'))())); } catch(e){ set('Err'); } return; }
+				if('+-*/%'.includes(v) && /[+\-*/%.]$/.test(expr)) { set(expr.slice(0,-1)+v); return; }
+				append(v);
+			});
+		})();
+	</script>
+</body>
+</html>
+
