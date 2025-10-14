@@ -5,52 +5,366 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<title>Calculator</title>
 	<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet" />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
 	<style>
-		:root{--accent:#7C3AED}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;background:#0b0b10;color:#eee;display:grid;place-items:center;min-height:100vh}
-		.card{background:rgba(255,255,255,.04);border:1px solid rgba(124,58,237,.2);border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.35);padding:16px;width:min(360px,94vw)}
-		.screen{height:68px;border-radius:12px;background:#11131a;border:1px solid rgba(124,58,237,.25);display:flex;align-items:center;justify-content:flex-end;padding:0 12px;font-size:28px;letter-spacing:.5px;overflow:hidden}
-		.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
-		.btn{padding:14px;border-radius:12px;border:1px solid rgba(124,58,237,.25);background:rgba(124,58,237,.08);color:#fff;font-weight:600}
-		.btn.op{background:rgba(124,58,237,.18)}
-		.btn.eq{background:rgb(124,58,237)}
-		.actions{display:flex;gap:8px;margin-top:10px}
-		.link{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border-radius:10px;border:1px solid rgba(124,58,237,.25);background:rgba(124,58,237,.08);color:#fff;text-decoration:none}
+		:root {
+			--accent: #7C3AED;
+			--accent-light: rgba(124, 58, 237, 0.2);
+			--accent-dark: rgba(124, 58, 237, 0.8);
+			--bg-primary: #0b0b10;
+			--bg-secondary: rgba(255, 255, 255, 0.03);
+			--bg-tertiary: rgba(255, 255, 255, 0.08);
+			--text-primary: #ffffff;
+			--text-secondary: rgba(255, 255, 255, 0.7);
+			--border: rgba(124, 58, 237, 0.2);
+			--shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+			--shadow-lg: 0 30px 80px rgba(0, 0, 0, 0.5);
+		}
+
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+		}
+
+		body {
+			font-family: 'Inter', system-ui, -apple-system, sans-serif;
+			background: linear-gradient(135deg, #0b0b10 0%, #1a1a2e 100%);
+			color: var(--text-primary);
+			display: grid;
+			place-items: center;
+			min-height: 100vh;
+			overflow-x: hidden;
+		}
+
+		body::before {
+			content: '';
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background: radial-gradient(circle at 20% 80%, rgba(124, 58, 237, 0.1) 0%, transparent 50%),
+						radial-gradient(circle at 80% 20%, rgba(124, 58, 237, 0.05) 0%, transparent 50%);
+			pointer-events: none;
+			z-index: -1;
+		}
+
+		.card {
+			background: var(--bg-secondary);
+			backdrop-filter: blur(20px);
+			border: 1px solid var(--border);
+			border-radius: 24px;
+			box-shadow: var(--shadow-lg);
+			padding: 32px;
+			width: min(400px, 94vw);
+			position: relative;
+			overflow: hidden;
+		}
+
+		.card::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 0;
+			right: 0;
+			height: 1px;
+			background: linear-gradient(90deg, transparent, var(--accent), transparent);
+		}
+
+		.header {
+			text-align: center;
+			margin-bottom: 32px;
+		}
+
+		.header h1 {
+			font-size: 24px;
+			font-weight: 700;
+			background: linear-gradient(135deg, var(--text-primary), var(--accent));
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+			background-clip: text;
+			margin-bottom: 8px;
+		}
+
+		.header p {
+			color: var(--text-secondary);
+			font-size: 14px;
+			font-weight: 400;
+		}
+
+		.screen {
+			height: 80px;
+			border-radius: 16px;
+			background: var(--bg-primary);
+			border: 1px solid var(--border);
+			display: flex;
+			align-items: center;
+			justify-content: flex-end;
+			padding: 0 20px;
+			font-size: 32px;
+			font-weight: 600;
+			letter-spacing: 1px;
+			overflow: hidden;
+			position: relative;
+			margin-bottom: 24px;
+		}
+
+		.screen::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			background: linear-gradient(45deg, transparent, rgba(124, 58, 237, 0.05), transparent);
+			pointer-events: none;
+		}
+
+		.grid {
+			display: grid;
+			grid-template-columns: repeat(4, 1fr);
+			gap: 12px;
+			margin-bottom: 24px;
+		}
+
+		.btn {
+			padding: 18px;
+			border-radius: 16px;
+			border: 1px solid var(--border);
+			background: var(--bg-tertiary);
+			color: var(--text-primary);
+			font-weight: 600;
+			font-size: 18px;
+			cursor: pointer;
+			transition: all 0.2s ease;
+			position: relative;
+			overflow: hidden;
+		}
+
+		.btn::before {
+			content: '';
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			width: 0;
+			height: 0;
+			background: var(--accent-light);
+			border-radius: 50%;
+			transform: translate(-50%, -50%);
+			transition: all 0.3s ease;
+		}
+
+		.btn:hover::before {
+			width: 100%;
+			height: 100%;
+		}
+
+		.btn:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 8px 25px rgba(124, 58, 237, 0.2);
+		}
+
+		.btn:active {
+			transform: translateY(0);
+		}
+
+		.btn.op {
+			background: var(--accent-light);
+			color: var(--text-primary);
+			font-weight: 700;
+		}
+
+		.btn.eq {
+			background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+			border: 1px solid var(--accent);
+			grid-column: span 2;
+		}
+
+		.btn.zero {
+			grid-column: span 2;
+		}
+
+		.actions {
+			display: flex;
+			gap: 12px;
+			justify-content: center;
+		}
+
+		.link {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			padding: 12px 20px;
+			border-radius: 12px;
+			border: 1px solid var(--border);
+			background: var(--bg-tertiary);
+			color: var(--text-primary);
+			text-decoration: none;
+			font-weight: 500;
+			transition: all 0.2s ease;
+		}
+
+		.link:hover {
+			background: var(--accent-light);
+			transform: translateY(-1px);
+		}
+
+		@media (max-width: 480px) {
+			.card {
+				padding: 24px;
+			}
+			
+			.screen {
+				height: 70px;
+				font-size: 28px;
+			}
+			
+			.btn {
+				padding: 16px;
+				font-size: 16px;
+			}
+		}
 	</style>
 </head>
 <body>
 	<div class="card">
+		<div class="header">
+			<h1>Calculator</h1>
+			<p>Simple and elegant calculations</p>
+		</div>
 		<div class="screen" id="screen">0</div>
 		<div class="grid" id="keys"></div>
 		<div class="actions">
-			<a class="link" href="../index.html"><i class="ri-arrow-left-line"></i> Back</a>
+			<a class="link" href="../index.html"><i class="ri-arrow-left-line"></i> Back to Portfolio</a>
 		</div>
 	</div>
 	<script>
 		(function(){
-			const screen=document.getElementById('screen');
-			const keys=document.getElementById('keys');
-			const layout=[
-				'C','DEL','%','/',
-				'7','8','9','*',
-				'4','5','6','-',
-				'1','2','3','+',
-				'0','.','=','='
+			const screen = document.getElementById('screen');
+			const keys = document.getElementById('keys');
+			
+			const layout = [
+				{text: 'C', class: 'clear'},
+				{text: 'DEL', class: 'delete'},
+				{text: '%', class: 'op'},
+				{text: '/', class: 'op'},
+				{text: '7', class: 'num'},
+				{text: '8', class: 'num'},
+				{text: '9', class: 'num'},
+				{text: '*', class: 'op'},
+				{text: '4', class: 'num'},
+				{text: '5', class: 'num'},
+				{text: '6', class: 'num'},
+				{text: '-', class: 'op'},
+				{text: '1', class: 'num'},
+				{text: '2', class: 'num'},
+				{text: '3', class: 'num'},
+				{text: '+', class: 'op'},
+				{text: '0', class: 'num zero'},
+				{text: '.', class: 'num'},
+				{text: '=', class: 'eq'}
 			];
-			layout.forEach(txt=>{
-				const b=document.createElement('button');
-				b.className='btn'+('+-*/%'.includes(txt)?' op':'')+(txt==='='?' eq':'');
-				b.textContent=txt;keys.appendChild(b);
+
+			layout.forEach(item => {
+				const btn = document.createElement('button');
+				btn.className = `btn ${item.class}`;
+				btn.textContent = item.text;
+				keys.appendChild(btn);
 			});
-			let expr='0';
-			const set=v=>{expr=String(v);screen.textContent=expr};
-			const append=v=>{if(expr==='0'&& /[0-9]/.test(v)) expr=v; else expr+=v; screen.textContent=expr};
-			keys.addEventListener('click',e=>{
-				const t=e.target; if(!t.classList.contains('btn')) return; const v=t.textContent;
-				if(v==='C') return set('0');
-				if(v==='DEL') { set(expr.length>1?expr.slice(0,-1):'0'); return; }
-				if(v==='=') { try { set(parseFloat(Function('return '+expr.replace(/%/g,'/100'))())); } catch(e){ set('Err'); } return; }
-				if('+-*/%'.includes(v) && /[+\-*/%.]$/.test(expr)) { set(expr.slice(0,-1)+v); return; }
-				append(v);
+
+			let expression = '0';
+			let lastResult = null;
+			
+			const updateScreen = (value) => {
+				expression = String(value);
+				screen.textContent = expression;
+			};
+
+			const appendToExpression = (value) => {
+				if (expression === '0' && /[0-9]/.test(value)) {
+					expression = value;
+				} else {
+					expression += value;
+				}
+				screen.textContent = expression;
+			};
+
+			const calculate = () => {
+				try {
+					// Replace % with /100 for percentage calculations
+					let calcExpression = expression.replace(/%/g, '/100');
+					const result = Function('return ' + calcExpression)();
+					lastResult = result;
+					updateScreen(result);
+				} catch (error) {
+					updateScreen('Error');
+					setTimeout(() => updateScreen('0'), 1000);
+				}
+			};
+
+			const clear = () => {
+				expression = '0';
+				lastResult = null;
+				updateScreen('0');
+			};
+
+			const deleteLast = () => {
+				if (expression.length > 1) {
+					expression = expression.slice(0, -1);
+				} else {
+					expression = '0';
+				}
+				updateScreen(expression);
+			};
+
+			keys.addEventListener('click', (e) => {
+				const btn = e.target;
+				if (!btn.classList.contains('btn')) return;
+				
+				const value = btn.textContent;
+				
+				// Add click animation
+				btn.style.transform = 'scale(0.95)';
+				setTimeout(() => {
+					btn.style.transform = '';
+				}, 100);
+
+				if (btn.classList.contains('clear')) {
+					clear();
+				} else if (btn.classList.contains('delete')) {
+					deleteLast();
+				} else if (btn.classList.contains('eq')) {
+					calculate();
+				} else if (btn.classList.contains('op')) {
+					// Replace consecutive operators
+					if (/[+\-*/%.]$/.test(expression)) {
+						expression = expression.slice(0, -1) + value;
+					} else {
+						appendToExpression(value);
+					}
+				} else {
+					appendToExpression(value);
+				}
+			});
+
+			// Keyboard support
+			document.addEventListener('keydown', (e) => {
+				const key = e.key;
+				
+				if (/[0-9]/.test(key) || /[+\-*/%]/.test(key) || key === '.') {
+					const btn = Array.from(keys.children).find(b => b.textContent === key);
+					if (btn) btn.click();
+				} else if (key === 'Enter' || key === '=') {
+					const eqBtn = keys.querySelector('.eq');
+					if (eqBtn) eqBtn.click();
+				} else if (key === 'Escape' || key === 'c' || key === 'C') {
+					const clearBtn = keys.querySelector('.clear');
+					if (clearBtn) clearBtn.click();
+				} else if (key === 'Backspace') {
+					const delBtn = keys.querySelector('.delete');
+					if (delBtn) delBtn.click();
+				}
 			});
 		})();
 	</script>

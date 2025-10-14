@@ -5,35 +5,569 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<title>Pomodoro Timer</title>
 	<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet" />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
 	<style>
-		:root{--accent:#7C3AED}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;background:#0b0b10;color:#eee;display:grid;place-items:center;min-height:100vh}
-		.card{background:rgba(255,255,255,.04);border:1px solid rgba(124,58,237,.2);border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.35);padding:18px;width:min(420px,94vw);text-align:center}
-		.time{font-size:60px;font-weight:800;letter-spacing:2px;margin:12px 0}
-		.row{display:flex;gap:8px;justify-content:center}
-		.btn{padding:12px 14px;border-radius:12px;border:1px solid rgba(124,58,237,.25);background:rgba(124,58,237,.08);color:#fff;font-weight:600}
-		.link{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border-radius:10px;border:1px solid rgba(124,58,237,.25);background:rgba(124,58,237,.08);color:#fff;text-decoration:none;margin-top:10px}
+		:root {
+			--accent: #7C3AED;
+			--accent-light: rgba(124, 58, 237, 0.2);
+			--accent-dark: rgba(124, 58, 237, 0.8);
+			--bg-primary: #0b0b10;
+			--bg-secondary: rgba(255, 255, 255, 0.03);
+			--bg-tertiary: rgba(255, 255, 255, 0.08);
+			--text-primary: #ffffff;
+			--text-secondary: rgba(255, 255, 255, 0.7);
+			--border: rgba(124, 58, 237, 0.2);
+			--shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+			--shadow-lg: 0 30px 80px rgba(0, 0, 0, 0.5);
+			--success: #10b981;
+			--warning: #f59e0b;
+			--danger: #ef4444;
+		}
+
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+		}
+
+		body {
+			font-family: 'Inter', system-ui, -apple-system, sans-serif;
+			background: linear-gradient(135deg, #0b0b10 0%, #1a1a2e 100%);
+			color: var(--text-primary);
+			display: grid;
+			place-items: center;
+			min-height: 100vh;
+			overflow-x: hidden;
+		}
+
+		body::before {
+			content: '';
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background: radial-gradient(circle at 20% 80%, rgba(124, 58, 237, 0.1) 0%, transparent 50%),
+						radial-gradient(circle at 80% 20%, rgba(124, 58, 237, 0.05) 0%, transparent 50%);
+			pointer-events: none;
+			z-index: -1;
+		}
+
+		.card {
+			background: var(--bg-secondary);
+			backdrop-filter: blur(20px);
+			border: 1px solid var(--border);
+			border-radius: 24px;
+			box-shadow: var(--shadow-lg);
+			padding: 40px;
+			width: min(500px, 94vw);
+			text-align: center;
+			position: relative;
+			overflow: hidden;
+		}
+
+		.card::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 0;
+			right: 0;
+			height: 1px;
+			background: linear-gradient(90deg, transparent, var(--accent), transparent);
+		}
+
+		.header {
+			margin-bottom: 32px;
+		}
+
+		.header h1 {
+			font-size: 32px;
+			font-weight: 700;
+			background: linear-gradient(135deg, var(--text-primary), var(--accent));
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+			background-clip: text;
+			margin-bottom: 8px;
+		}
+
+		.header p {
+			color: var(--text-secondary);
+			font-size: 16px;
+			font-weight: 400;
+		}
+
+		.timer-container {
+			position: relative;
+			width: 280px;
+			height: 280px;
+			margin: 0 auto 32px;
+		}
+
+		.circular-progress {
+			width: 100%;
+			height: 100%;
+			position: relative;
+		}
+
+		.circle-bg {
+			fill: none;
+			stroke: var(--border);
+			stroke-width: 8;
+		}
+
+		.circle-progress {
+			fill: none;
+			stroke: var(--accent);
+			stroke-width: 8;
+			stroke-linecap: round;
+			transform: rotate(-90deg);
+			transform-origin: center;
+			transition: stroke-dasharray 0.3s ease;
+		}
+
+		.timer-display {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			text-align: center;
+		}
+
+		.time {
+			font-size: 48px;
+			font-weight: 800;
+			letter-spacing: 2px;
+			margin-bottom: 8px;
+			background: linear-gradient(135deg, var(--text-primary), var(--accent));
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+			background-clip: text;
+		}
+
+		.mode {
+			font-size: 16px;
+			color: var(--text-secondary);
+			font-weight: 500;
+			text-transform: uppercase;
+			letter-spacing: 1px;
+		}
+
+		.controls {
+			display: flex;
+			gap: 16px;
+			justify-content: center;
+			margin-bottom: 32px;
+		}
+
+		.btn {
+			padding: 16px 24px;
+			border-radius: 16px;
+			border: 1px solid var(--accent);
+			background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+			color: var(--text-primary);
+			font-weight: 600;
+			font-size: 16px;
+			cursor: pointer;
+			transition: all 0.2s ease;
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			min-width: 120px;
+			justify-content: center;
+		}
+
+		.btn:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 8px 25px rgba(124, 58, 237, 0.3);
+		}
+
+		.btn:active {
+			transform: translateY(0);
+		}
+
+		.btn:disabled {
+			opacity: 0.5;
+			cursor: not-allowed;
+			transform: none;
+		}
+
+		.btn-secondary {
+			background: var(--bg-tertiary);
+			border: 1px solid var(--border);
+		}
+
+		.btn-secondary:hover:not(:disabled) {
+			background: var(--accent-light);
+		}
+
+		.btn-success {
+			background: linear-gradient(135deg, var(--success), #059669);
+			border: 1px solid var(--success);
+		}
+
+		.btn-warning {
+			background: linear-gradient(135deg, var(--warning), #d97706);
+			border: 1px solid var(--warning);
+		}
+
+		.btn-danger {
+			background: linear-gradient(135deg, var(--danger), #dc2626);
+			border: 1px solid var(--danger);
+		}
+
+		.settings {
+			display: flex;
+			gap: 16px;
+			justify-content: center;
+			margin-bottom: 24px;
+		}
+
+		.setting-group {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 8px;
+		}
+
+		.setting-label {
+			font-size: 14px;
+			color: var(--text-secondary);
+			font-weight: 500;
+		}
+
+		.setting-input {
+			width: 80px;
+			padding: 8px 12px;
+			background: var(--bg-primary);
+			border: 1px solid var(--border);
+			color: var(--text-primary);
+			border-radius: 8px;
+			text-align: center;
+			font-weight: 600;
+		}
+
+		.setting-input:focus {
+			outline: none;
+			border-color: var(--accent);
+			box-shadow: 0 0 0 2px var(--accent-light);
+		}
+
+		.actions {
+			display: flex;
+			gap: 12px;
+			justify-content: center;
+		}
+
+		.link {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			padding: 12px 20px;
+			border-radius: 12px;
+			border: 1px solid var(--border);
+			background: var(--bg-tertiary);
+			color: var(--text-primary);
+			text-decoration: none;
+			font-weight: 500;
+			transition: all 0.2s ease;
+		}
+
+		.link:hover {
+			background: var(--accent-light);
+			transform: translateY(-1px);
+		}
+
+		.pulse {
+			animation: pulse 2s infinite;
+		}
+
+		@keyframes pulse {
+			0%, 100% {
+				opacity: 1;
+			}
+			50% {
+				opacity: 0.7;
+			}
+		}
+
+		.notification {
+			position: fixed;
+			top: 20px;
+			right: 20px;
+			background: var(--bg-secondary);
+			border: 1px solid var(--border);
+			border-radius: 12px;
+			padding: 16px 20px;
+			color: var(--text-primary);
+			font-weight: 500;
+			box-shadow: var(--shadow);
+			transform: translateX(400px);
+			transition: transform 0.3s ease;
+			z-index: 1000;
+		}
+
+		.notification.show {
+			transform: translateX(0);
+		}
+
+		@media (max-width: 480px) {
+			.card {
+				padding: 32px 24px;
+			}
+			
+			.timer-container {
+				width: 240px;
+				height: 240px;
+			}
+			
+			.time {
+				font-size: 40px;
+			}
+			
+			.controls {
+				flex-direction: column;
+				align-items: center;
+			}
+			
+			.btn {
+				width: 100%;
+				max-width: 200px;
+			}
+		}
 	</style>
 </head>
 <body>
 	<div class="card">
-		<h1>Pomodoro</h1>
-		<div class="time" id="time">25:00</div>
-		<div class="row">
-			<button class="btn" id="start">Start</button>
-			<button class="btn" id="pause">Pause</button>
-			<button class="btn" id="reset">Reset</button>
+		<div class="header">
+			<h1><i class="ri-timer-line"></i> Pomodoro Timer</h1>
+			<p>Focus for 25 minutes, then take a 5-minute break</p>
 		</div>
-		<a class="link" href="../index.html"><i class="ri-arrow-left-line"></i> Back</a>
+
+		<div class="timer-container">
+			<svg class="circular-progress" viewBox="0 0 100 100">
+				<circle class="circle-bg" cx="50" cy="50" r="45"></circle>
+				<circle class="circle-progress" cx="50" cy="50" r="45" id="progressCircle"></circle>
+			</svg>
+			<div class="timer-display">
+				<div class="time" id="time">25:00</div>
+				<div class="mode" id="mode">Focus</div>
+			</div>
+		</div>
+
+		<div class="settings">
+			<div class="setting-group">
+				<label class="setting-label">Focus (min)</label>
+				<input type="number" class="setting-input" id="focusTime" value="25" min="1" max="60">
+			</div>
+			<div class="setting-group">
+				<label class="setting-label">Break (min)</label>
+				<input type="number" class="setting-input" id="breakTime" value="5" min="1" max="30">
+			</div>
+		</div>
+
+		<div class="controls">
+			<button class="btn btn-success" id="startBtn">
+				<i class="ri-play-line"></i> Start
+			</button>
+			<button class="btn btn-warning" id="pauseBtn" disabled>
+				<i class="ri-pause-line"></i> Pause
+			</button>
+			<button class="btn btn-danger" id="resetBtn">
+				<i class="ri-stop-line"></i> Reset
+			</button>
+		</div>
+
+		<div class="actions">
+			<a class="link" href="../index.html"><i class="ri-arrow-left-line"></i> Back to Portfolio</a>
+		</div>
 	</div>
+
+	<div class="notification" id="notification"></div>
+
 	<script>
 		(function(){
-			let total=25*60, left=total, running=false, id=null;
-			const el=document.getElementById('time');
-			const fmt=s=>{const m=Math.floor(s/60).toString().padStart(2,'0');const ss=(s%60).toString().padStart(2,'0');return m+':'+ss};
-			const tick=()=>{ if(!running) return; left=Math.max(0,left-1); el.textContent=fmt(left); if(left===0) { running=false; alert('Time! Take a break.'); } };
-			document.getElementById('start').onclick=()=>{ if(!id){ id=setInterval(tick,1000);} running=true; };
-			document.getElementById('pause').onclick=()=>{ running=false; };
-			document.getElementById('reset').onclick=()=>{ running=false; left=total; el.textContent=fmt(left); };
+			let timer = null;
+			let isRunning = false;
+			let isPaused = false;
+			let timeLeft = 25 * 60; // 25 minutes in seconds
+			let totalTime = 25 * 60;
+			let currentMode = 'focus'; // 'focus' or 'break'
+			let sessionCount = 0;
+
+			const timeDisplay = document.getElementById('time');
+			const modeDisplay = document.getElementById('mode');
+			const progressCircle = document.getElementById('progressCircle');
+			const focusTimeInput = document.getElementById('focusTime');
+			const breakTimeInput = document.getElementById('breakTime');
+			const startBtn = document.getElementById('startBtn');
+			const pauseBtn = document.getElementById('pauseBtn');
+			const resetBtn = document.getElementById('resetBtn');
+			const notification = document.getElementById('notification');
+
+			const radius = 45;
+			const circumference = 2 * Math.PI * radius;
+
+			const formatTime = (seconds) => {
+				const minutes = Math.floor(seconds / 60);
+				const remainingSeconds = seconds % 60;
+				return `${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+			};
+
+			const updateProgress = () => {
+				const progress = (totalTime - timeLeft) / totalTime;
+				const offset = circumference - (progress * circumference);
+				progressCircle.style.strokeDasharray = circumference;
+				progressCircle.style.strokeDashoffset = offset;
+			};
+
+			const updateDisplay = () => {
+				timeDisplay.textContent = formatTime(timeLeft);
+				modeDisplay.textContent = currentMode === 'focus' ? 'Focus' : 'Break';
+				updateProgress();
+			};
+
+			const showNotification = (message) => {
+				notification.textContent = message;
+				notification.classList.add('show');
+				setTimeout(() => {
+					notification.classList.remove('show');
+				}, 3000);
+			};
+
+			const startTimer = () => {
+				if (!isRunning) {
+					isRunning = true;
+					isPaused = false;
+					startBtn.disabled = true;
+					pauseBtn.disabled = false;
+					
+					timer = setInterval(() => {
+						timeLeft--;
+						updateDisplay();
+
+						if (timeLeft <= 0) {
+							clearInterval(timer);
+							isRunning = false;
+							startBtn.disabled = false;
+							pauseBtn.disabled = true;
+
+							if (currentMode === 'focus') {
+								sessionCount++;
+								showNotification(`Focus session ${sessionCount} complete! Time for a break.`);
+								switchToBreak();
+							} else {
+								showNotification('Break time over! Ready to focus again?');
+								switchToFocus();
+							}
+						}
+					}, 1000);
+				}
+			};
+
+			const pauseTimer = () => {
+				if (isRunning) {
+					clearInterval(timer);
+					isRunning = false;
+					isPaused = true;
+					startBtn.disabled = false;
+					pauseBtn.disabled = true;
+				}
+			};
+
+			const resetTimer = () => {
+				clearInterval(timer);
+				isRunning = false;
+				isPaused = false;
+				startBtn.disabled = false;
+				pauseBtn.disabled = true;
+				
+				if (currentMode === 'focus') {
+					timeLeft = parseInt(focusTimeInput.value) * 60;
+					totalTime = timeLeft;
+				} else {
+					timeLeft = parseInt(breakTimeInput.value) * 60;
+					totalTime = timeLeft;
+				}
+				
+				updateDisplay();
+			};
+
+			const switchToBreak = () => {
+				currentMode = 'break';
+				timeLeft = parseInt(breakTimeInput.value) * 60;
+				totalTime = timeLeft;
+				updateDisplay();
+			};
+
+			const switchToFocus = () => {
+				currentMode = 'focus';
+				timeLeft = parseInt(focusTimeInput.value) * 60;
+				totalTime = timeLeft;
+				updateDisplay();
+			};
+
+			// Event listeners
+			startBtn.addEventListener('click', startTimer);
+			pauseBtn.addEventListener('click', pauseTimer);
+			resetBtn.addEventListener('click', resetTimer);
+
+			focusTimeInput.addEventListener('change', () => {
+				if (currentMode === 'focus' && !isRunning) {
+					timeLeft = parseInt(focusTimeInput.value) * 60;
+					totalTime = timeLeft;
+					updateDisplay();
+				}
+			});
+
+			breakTimeInput.addEventListener('change', () => {
+				if (currentMode === 'break' && !isRunning) {
+					timeLeft = parseInt(breakTimeInput.value) * 60;
+					totalTime = timeLeft;
+					updateDisplay();
+				}
+			});
+
+			// Initialize
+			updateDisplay();
+
+			// Keyboard shortcuts
+			document.addEventListener('keydown', (e) => {
+				if (e.code === 'Space') {
+					e.preventDefault();
+					if (isRunning) {
+						pauseTimer();
+					} else {
+						startTimer();
+					}
+				} else if (e.code === 'KeyR') {
+					e.preventDefault();
+					resetTimer();
+				}
+			});
+
+			// Request notification permission
+			if ('Notification' in window && Notification.permission === 'default') {
+				Notification.requestPermission();
+			}
+
+			// Enhanced notifications with browser notifications
+			const showEnhancedNotification = (title, message) => {
+				showNotification(message);
+				
+				if ('Notification' in window && Notification.permission === 'granted') {
+					new Notification(title, {
+						body: message,
+						icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%237C3AED"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>'
+					});
+				}
+			};
+
+			// Update notification function
+			const originalShowNotification = showNotification;
+			showNotification = (message) => {
+				const title = currentMode === 'focus' ? 'Focus Complete!' : 'Break Complete!';
+				showEnhancedNotification(title, message);
+			};
 		})();
 	</script>
 </body>

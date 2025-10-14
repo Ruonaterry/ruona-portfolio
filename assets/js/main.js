@@ -180,7 +180,7 @@
           <div class="thumb">${p.image ? `<img src="${p.image}" alt="${p.title}" onerror="this.onerror=null;this.src='https://placehold.co/800x450?text=Preview';">` : ''}</div>
           <div class="body">
             <h3 class="title">${p.title}</h3>
-            <p>${p.description}</p>
+            <p class="description">${p.description}</p>
             <div class="tags">${(p.tags||[]).map(t=>`<span>${t}</span>`).join('')}</div>
             <div class="actions">
               ${(p.links && p.links.preview) ? `<a class="btn btn-ghost" href="${p.links.preview}" target="_blank" rel="noopener"><i class="ri-external-link-line"></i> Preview</a>`: ''}
@@ -281,7 +281,20 @@
   function bindGallery() {
     const grid = qs('#galleryGrid');
     const list = cfg.gallery || [];
-    grid.innerHTML = list.map(src => `<div class="item"><img src="${src}" alt="Gallery image" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/1200x800?text=Image';" /></div>`).join('');
+    grid.innerHTML = list.map(item => {
+      const src = typeof item === 'string' ? item : item.src;
+      const title = typeof item === 'object' ? item.title : 'Gallery Image';
+      const description = typeof item === 'object' ? item.description : '';
+      return `
+        <div class="item" data-title="${title}" data-description="${description}">
+          <img src="${src}" alt="${title}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/1200x800?text=Image';" />
+          <div class="item-overlay">
+            <h4>${title}</h4>
+            <p>${description}</p>
+          </div>
+        </div>
+      `;
+    }).join('');
     const lightbox = qs('#lightbox');
     const lightboxImg = qs('#lightboxImg');
 
@@ -330,10 +343,13 @@
       <article class="post" data-aos="fade-up">
         <div class="thumb"></div>
         <div class="body">
+          <div class="post-meta">
+            <span class="category">${p.category || 'General'}</span>
+            <span class="date">${formatDate(p.date)}</span>
+          </div>
           <h3 class="title">${p.title}</h3>
-          <div class="meta">${formatDate(p.date)}</div>
-          <p>${p.excerpt}</p>
-          <a class="btn btn-ghost" href="${p.url}" target="_blank" rel="noopener"><i class="ri-external-link-line"></i> Read</a>
+          <p class="excerpt">${p.excerpt}</p>
+          <a class="btn btn-ghost" href="${p.url}" target="_blank" rel="noopener"><i class="ri-external-link-line"></i> Read More</a>
         </div>
       </article>
     `).join('');
