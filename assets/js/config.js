@@ -1,6 +1,3 @@
-// Configurable content for easy personalization
-// Edit this file with your details; no code changes required elsewhere
-
 window.__SITE_CONFIG__ = {
   profile: {
     name: "ruona",
@@ -28,7 +25,7 @@ window.__SITE_CONFIG__ = {
 
   skills: [
     { name: "HTML/CSS", level: 90 },
-    { name: "Java", level: 85 },
+    { name: "my sql workbench", level: 85 },
     { name: "C++", level: 80 },
     { name: "JavaScript", level: 70 },
     { name: "Python", level: 65 },
@@ -36,6 +33,8 @@ window.__SITE_CONFIG__ = {
     { name: "Data Structures", level: 60 },
     { name: "Algorithms", level: 58 },
     { name: "php", level: 40},
+    {name: "react-native", level: 70}
+    
   ],
 
   projects: [

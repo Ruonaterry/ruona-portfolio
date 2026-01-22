@@ -7,31 +7,24 @@
     <meta name="theme-color" content="#7c3aed" />
     <title>Personal Site</title>
 
-    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
 
-    <!-- Icons -->
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet" />
 
-    <!-- AOS Animations -->
     <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
 
-    <!-- Styles -->
     <link rel="stylesheet" href="assets/css/style.css" />
   </head>
   <body>
-    <!-- Background layers -->
     <div class="bg">
       <canvas id="particles" aria-hidden="true"></canvas>
       <div class="bg-gradient" aria-hidden="true"></div>
     </div>
 
-    <!-- Scroll progress -->
     <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
 
-    <!-- Header / Navbar -->
     <header class="navbar" role="banner">
       <div class="container nav-inner">
         <a href="#" class="brand">
@@ -64,7 +57,6 @@
     </header>
 
     <main id="main" class="main-content" tabindex="-1">
-      <!-- Hero -->
       <section id="hero" class="section hero">
         <div class="container">
           <div class="hero-inner glass tilt" data-tilt data-tilt-max="8" data-tilt-speed="400">
@@ -88,14 +80,11 @@
               </div>
               <ul class="social" id="socialLinks" aria-label="Social links"></ul>
             </div>
-            <ul class="hero-stats" id="heroStats">
-              <!-- Populated via JS -->
-            </ul>
+            <ul class="hero-stats" id="heroStats"></ul>
           </div>
         </div>
       </section>
 
-      <!-- About -->
       <section id="about" class="section">
         <div class="container two-col">
           <div class="col" data-aos="fade-up">
@@ -115,40 +104,30 @@
         </div>
       </section>
 
-      <!-- Skills -->
       <section id="skills" class="section">
         <div class="container">
           <h2 class="section-title" data-aos="fade-up">Skills</h2>
-          <div class="skills-grid" id="skillsGrid">
-            <!-- Populated via JS -->
-          </div>
+          <div class="skills-grid" id="skillsGrid"></div>
         </div>
       </section>
 
-      <!-- Projects -->
       <section id="projects" class="section">
         <div class="container">
           <div class="section-head">
             <h2 class="section-title" data-aos="fade-up">Projects</h2>
             <div class="filters" id="projectFilters" data-aos="fade-up" data-aos-delay="50"></div>
           </div>
-          <div class="projects-grid" id="projectsGrid">
-            <!-- Populated via JS -->
-          </div>
+          <div class="projects-grid" id="projectsGrid"></div>
         </div>
       </section>
 
-      <!-- Experience -->
       <section id="experience" class="section">
         <div class="container">
           <h2 class="section-title" data-aos="fade-up">Experience</h2>
-          <div class="timeline" id="timeline">
-            <!-- Populated via JS -->
-          </div>
+          <div class="timeline" id="timeline"></div>
         </div>
       </section>
 
-      <!-- Fun / Widgets -->
       <section id="widgets" class="section">
         <div class="container">
           <div class="section-head">
@@ -197,13 +176,10 @@
         </div>
       </section>
 
-      <!-- Gallery -->
       <section id="gallery" class="section">
         <div class="container">
           <h2 class="section-title" data-aos="fade-up">Gallery</h2>
-          <div class="masonry" id="galleryGrid">
-            <!-- Populated via JS -->
-          </div>
+          <div class="masonry" id="galleryGrid"></div>
         </div>
         <div id="lightbox" class="lightbox" hidden>
           <button class="icon-btn lightbox-close" id="lightboxClose" aria-label="Close"><i class="ri-close-line"></i></button>
@@ -211,14 +187,11 @@
         </div>
       </section>
 
-      <!-- Testimonials -->
       <section id="testimonials" class="section">
         <div class="container">
           <h2 class="section-title" data-aos="fade-up">Testimonials</h2>
           <div class="carousel" id="testimonialsCarousel">
-            <div class="carousel-track" id="testimonialTrack">
-              <!-- Slides via JS -->
-            </div>
+            <div class="carousel-track" id="testimonialTrack"></div>
             <div class="carousel-controls">
               <button class="icon-btn" id="prevTestimonial" aria-label="Previous"><i class="ri-arrow-left-line"></i></button>
               <button class="icon-btn" id="nextTestimonial" aria-label="Next"><i class="ri-arrow-right-line"></i></button>
@@ -227,17 +200,13 @@
         </div>
       </section>
 
-      <!-- Blog -->
       <section id="blog" class="section">
         <div class="container">
           <h2 class="section-title" data-aos="fade-up">From the Blog</h2>
-          <div class="blog-grid" id="blogGrid">
-            <!-- Populated via JS -->
-          </div>
+          <div class="blog-grid" id="blogGrid"></div>
         </div>
       </section>
 
-      <!-- Contact -->
       <section id="contact" class="section">
         <div class="container two-col">
           <div class="col" data-aos="fade-up">
@@ -269,7 +238,6 @@
       </section>
     </main>
 
-    <!-- Nav Prompt -->
     <div id="navPrompt" class="nav-prompt glass" aria-hidden="true" hidden>
       <span>Jumped to <strong id="navPromptTarget">section</strong>.</span>
       <div class="actions">
@@ -288,7 +256,6 @@
       </div>
     </footer>
 
-    <!-- Settings Panel -->
     <aside id="settingsPanel" class="settings" aria-hidden="true" aria-label="Site settings">
       <div class="settings-inner">
         <div class="settings-head">
@@ -326,12 +293,10 @@
       </div>
     </aside>
 
-    <!-- External Libraries -->
     <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
 
-    <!-- App Scripts -->
     <script src="assets/js/config.js?v=2" defer></script>
     <script src="assets/js/main.js?v=3" defer></script>
   </body>

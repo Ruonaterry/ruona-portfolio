@@ -1,9 +1,6 @@
-/* Main app script - loads config and binds UI logic */
-
 (function () {
   const cfg = window.__SITE_CONFIG__ || {};
 
-  // Helpers
   const qs = (s, el = document) => el.querySelector(s);
   const qsa = (s, el = document) => Array.from(el.querySelectorAll(s));
   const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
@@ -11,7 +8,6 @@
   const prefersDark = () => window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   const formatDate = (d) => new Date(d).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: '2-digit' });
 
-  // Theme
   function initTheme() {
     const saved = localStorage.getItem('site-theme');
     const initial = saved || (cfg.theme && cfg.theme.initial) || (prefersDark() ? 'dark' : 'light');
@@ -43,7 +39,6 @@
     return [(bigint >> 16) & 255, (bigint >> 8) & 255, bigint & 255];
   }
 
-  // Navbar
   function initNav() {
     const toggle = qs('#navToggle');
     const menu = qs('#navMenu');
@@ -59,7 +54,6 @@
         toggle.setAttribute('aria-expanded', String(open));
       });
     }
-    // Smooth, offset scrolling for in-page links
     const scrollToTarget = (hash) => {
       if (!hash || hash === '#') return;
       const target = qs(hash);
@@ -84,12 +78,10 @@
         if (menu) menu.classList.remove('open');
       }
     }));
-    // Handle deep-link on load
     if (location.hash) {
       setTimeout(() => scrollToTarget(location.hash), 50);
     }
 
-    // Prompt actions
     if (navBackBtn) navBackBtn.addEventListener('click', () => {
       window.scrollTo({ top: Math.max(0, lastScrollY), behavior: 'smooth' });
       if (navPrompt) { navPrompt.setAttribute('aria-hidden', 'true'); navPrompt.hidden = true; }
@@ -99,7 +91,6 @@
     });
   }
 
-  // Settings
   function initSettings() {
     const panel = qs('#settingsPanel');
     const settingsToggle = qs('#settingsToggle');
@@ -136,7 +127,6 @@
     });
   }
 
-  // Content binding
   function bindProfile() {
     qs('#brandText').textContent = (cfg.profile && cfg.profile.brand) || 'My Portfolio';
     qs('#heroName').textContent = (cfg.profile && cfg.profile.name) || 'Your Name';
@@ -217,7 +207,6 @@
   }
 
   function bindWidgets() {
-    // Quotes
     const quoteEl = qs('#quoteText');
     const quoteBtn = qs('#quoteBtn');
     const quotes = [
@@ -231,7 +220,6 @@
     if (quoteBtn) quoteBtn.addEventListener('click', setQuote);
     setQuote();
 
-    // Color
     const colorEl = qs('#colorSwatch');
     const colorBtn = qs('#colorBtn');
     const applyAccentBtn = qs('#applyAccentBtn');
@@ -245,25 +233,21 @@
     });
     setColor();
 
-    // Dice
     const diceEl = qs('#dice');
     const rollBtn = qs('#rollBtn');
     if (rollBtn) rollBtn.addEventListener('click', () => {
       diceEl.textContent = String(1 + Math.floor(Math.random()*6));
     });
 
-    // Spotify
     const embed = qs('#spotifyEmbed');
     const vibesWidget = embed ? embed.closest('.widget') : null;
     const isHttp = location.protocol === 'http:' || location.protocol === 'https:';
     if (embed && cfg.widgets && cfg.widgets.spotify && isHttp) {
       embed.src = cfg.widgets.spotify;
     } else if (vibesWidget) {
-      // Avoid console permission warnings on file:// by removing the embed entirely
       vibesWidget.parentNode && vibesWidget.parentNode.removeChild(vibesWidget);
     }
 
-    // Jokes
     const jokeEl = qs('#jokeText');
     const jokeBtn = qs('#jokeBtn');
     const jokes = [
@@ -310,7 +294,6 @@
       lightbox.hidden = false;
       lightbox.setAttribute('aria-hidden', 'false');
     };
-    // Ensure closed on load
     closeLightbox();
 
     grid.addEventListener('click', (e) => {
@@ -359,7 +342,6 @@
     const list = qs('#contactList');
     list.innerHTML = (((cfg.contact && cfg.contact.links) || [])).map(c => `<li><i class="${c.icon}"></i> <a href="${c.href}" target="_blank" rel="noopener">${c.label}: ${c.value}</a></li>`).join('');
 
-    // No backend — simulate send
     const form = qs('#contactForm');
     const status = qs('#formStatus');
     form.addEventListener('submit', (e) => {
@@ -374,7 +356,6 @@
     });
   }
 
-  // Particles
   let particlesRAF = null;
   function startParticles(canvas) {
     if (!canvas) return;
@@ -404,16 +385,13 @@
 
     function step() {
       ctx.clearRect(0, 0, state.width, state.height);
-      // Move
       for (const p of state.points) {
         p.x += p.vx; p.y += p.vy;
         if (p.x < 0 || p.x > state.width) p.vx *= -1;
         if (p.y < 0 || p.y > state.height) p.vy *= -1;
       }
-      // Draw
       ctx.fillStyle = 'rgba(124,58,237,0.8)';
       for (const p of state.points) ctx.fillRect(p.x, p.y, 2, 2);
-      // Lines
       for (let i = 0; i < state.points.length; i++) {
         for (let j = i + 1; j < state.points.length; j++) {
           const a = state.points[i], b = state.points[j];
@@ -441,7 +419,6 @@
     if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
   }
 
-  // Radar chart
   function bindRadar() {
     const ctx = qs('#skillsRadar');
     if (!ctx || !window.Chart) return;
@@ -474,7 +451,6 @@
     });
   }
 
-  // Init
   function init() {
     initTheme();
     initNav();
@@ -493,14 +469,12 @@
 
     qs('#year').textContent = new Date().getFullYear();
 
-    // External libs; ensure content is visible if AOS is missing
     if (window.AOS && typeof AOS.init === 'function') {
       AOS.init({ once: true, offset: 120, duration: 600, easing: 'ease-out' });
     } else {
       document.body.classList.add('no-aos');
     }
 
-    // Restore particle pref
     const particlesPref = localStorage.getItem('site-particles');
     if (particlesPref === null || particlesPref === 'true') {
       startParticles(qs('#particles'));
@@ -509,15 +483,12 @@
       qs('#particlesSwitch').checked = false;
     }
 
-    // Hero tilt
     if (window.VanillaTilt) {
       qsa('[data-tilt]').forEach((el) => window.VanillaTilt.init(el, { glare: true, 'max-glare': 0.12 }));
     }
 
-    // Theme button
     qs('#themeToggle').addEventListener('click', toggleTheme);
 
-    // Scroll progress
     const bar = qs('#scrollProgress');
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -527,7 +498,6 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
-    // Button ripples
     const addRipple = (e) => {
       const el = e.currentTarget;
       const rect = el.getBoundingClientRect();
@@ -544,7 +514,6 @@
     };
     qsa('.btn, .icon-btn').forEach(b => b.addEventListener('click', addRipple));
 
-    // Subtle parallax on gradient
     const gradient = qs('.bg-gradient');
     const parallax = (e) => {
       if (!gradient) return;
