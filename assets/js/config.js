@@ -1,9 +1,9 @@
 window.__SITE_CONFIG__ = {
   profile: {
     name: "ruona",
-    tagline: "18 • Babcock University undergraduate • Java, C++, HTML/CSS • learning JS & Python",
+    tagline: "18 • Babcock University undergraduate • C++, HTML/CSS • learning JS & Python",
     avatar: "IMG_4833.jpeg",
-    resumeUrl: "",
+    resumeUrl: "CV.pdf",
     brand: "ruona",
     social: [
       { label: "GitHub", icon: "ri-github-line", url: "https://github.com/ruonaterry" },
@@ -19,8 +19,8 @@ window.__SITE_CONFIG__ = {
   },
 
   about: {
-    text: "I'm ruona, an undergraduate at Babcock University in Lagos, Nigeria. I'm fluent in Java, C++, and HTML/CSS, and I'm actively learning JavaScript and Python. I enjoy building clean, fun, and accessible projects as I grow.",
-    tags: ["Java", "C++", "HTML/CSS", "JavaScript", "Python", "Undergraduate"],
+    text: "I'm ruona, an undergraduate at Babcock University in Lagos, Nigeria. I'm fluent in C++ and HTML/CSS, and I'm actively learning JavaScript and Python. I enjoy building clean, fun, and accessible projects as I grow.",
+    tags: ["C++", "HTML/CSS", "JavaScript", "Python", "Undergraduate"],
   },
 
   skills: [
@@ -81,14 +81,14 @@ window.__SITE_CONFIG__ = {
   ],
 
   timeline: [
-    { role: "Undergraduate", org: "Babcock University", range: "2024 — Present", details: "Building foundations in CS, Java/C++, and web development." },
+    { role: "Undergraduate", org: "Babcock University", range: "2024 — Present", details: "Building foundations in CS, C++, and web development." },
     { role: "Independent Projects", org: "Personal", range: "2023 — Present", details: "Small apps to learn and share (calculator, todo, pomodoro, typing test)." }
   ],
 
   testimonials: [
     { quote: "ruona has a great eye for clean, functional design. His projects show real attention to detail and user experience.", author: "Professor Johnson, Babcock University" },
     { quote: "Impressive problem-solving skills and dedication to learning. Always eager to tackle new challenges in programming.", author: "Dr. Sarah Williams, Computer Science Dept." },
-    { quote: "A promising young developer with strong fundamentals in Java and web technologies. Great potential for growth.", author: "Senior Developer, Tech Startup" }
+    { quote: "A promising young developer with strong fundamentals in C++ and web technologies. Great potential for growth.", author: "Senior Developer, Tech Startup" }
   ],
 
   blog: [
@@ -105,13 +105,6 @@ window.__SITE_CONFIG__ = {
       excerpt: "A comprehensive guide to choosing the right layout method for your projects. Practical examples and real-world scenarios.", 
       url: "#",
       category: "CSS"
-    },
-    { 
-      title: "Java Fundamentals for Beginners", 
-      date: "2024-10-12", 
-      excerpt: "Starting your programming journey with Java? Here's everything you need to know about OOP concepts, syntax, and best practices.", 
-      url: "#",
-      category: "Java"
     },
     { 
       title: "C++ Memory Management Best Practices", 
