@@ -3,7 +3,7 @@ window.__SITE_CONFIG__ = {
     name: "ruona",
     tagline: "18 • Babcock University undergraduate • Java, C++, HTML/CSS • learning JS & Python",
     avatar: "IMG_4833.jpeg",
-    resumeUrl: "#",
+    resumeUrl: "",
     brand: "ruona",
     social: [
       { label: "GitHub", icon: "ri-github-line", url: "https://github.com/ruonaterry" },
